@@ -39,8 +39,20 @@
 		(uuid "0f853efe-3d7c-4154-aefb-49f2500d49f7")
 	)
 	(no_connect
+		(at 223.52 162.56)
+		(uuid "187242ae-a40f-49ab-989d-18f02657a86d")
+	)
+	(no_connect
+		(at 223.52 160.02)
+		(uuid "1de87d16-3f9d-4f09-bdea-588366cafe23")
+	)
+	(no_connect
 		(at 223.52 172.72)
 		(uuid "2780a221-695f-454e-b214-132fee89fe2b")
+	)
+	(no_connect
+		(at 223.52 157.48)
+		(uuid "468742b9-ee40-4375-ad60-0812b6528cf4")
 	)
 	(no_connect
 		(at 208.28 111.76)
@@ -49,6 +61,10 @@
 	(no_connect
 		(at 223.52 170.18)
 		(uuid "7e9aac63-0935-4f8c-a086-e34bb017ade0")
+	)
+	(no_connect
+		(at 223.52 165.1)
+		(uuid "86dc8b73-6b86-40f9-8f31-375344d7612b")
 	)
 	(no_connect
 		(at 226.06 152.4)
@@ -104,13 +120,13 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 157.48) (xy 228.6 157.48)
+			(xy 223.52 157.48) (xy 228.6 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "21536e80-d9e8-4f47-bfc3-de4c36ee3379")
+		(uuid "26dd7758-66e4-40c6-8981-7d66edbb93ff")
 	)
 	(wire
 		(pts
@@ -164,16 +180,6 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 165.1) (xy 228.6 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e48b760-be4a-451b-9eb0-242d623a9f8e")
-	)
-	(wire
-		(pts
 			(xy 203.2 185.42) (xy 363.22 185.42)
 		)
 		(stroke
@@ -204,16 +210,6 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 162.56) (xy 228.6 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "88b430a4-4f3f-478f-a302-3d2ba764ce79")
-	)
-	(wire
-		(pts
 			(xy 355.6 165.1) (xy 363.22 165.1)
 		)
 		(stroke
@@ -221,6 +217,16 @@
 			(type default)
 		)
 		(uuid "8f1774a7-6b76-465e-bbae-4b8409a2105c")
+	)
+	(wire
+		(pts
+			(xy 223.52 162.56) (xy 228.6 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9200a098-7c24-4ce6-8fa1-4fae19eb8d76")
 	)
 	(wire
 		(pts
@@ -234,16 +240,6 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 160.02) (xy 228.6 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a214a845-4b15-464e-9065-1f02c76f70e2")
-	)
-	(wire
-		(pts
 			(xy 279.4 167.64) (xy 289.56 167.64)
 		)
 		(stroke
@@ -254,6 +250,16 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 160.02) (xy 228.6 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a645a37c-1f06-45bc-8c25-e65c719341e5")
+	)
+	(wire
+		(pts
 			(xy 292.1 190.5) (xy 292.1 165.1)
 		)
 		(stroke
@@ -261,6 +267,16 @@
 			(type default)
 		)
 		(uuid "abaf052c-a7d7-4adb-ba87-a1c763e62812")
+	)
+	(wire
+		(pts
+			(xy 223.52 165.1) (xy 228.6 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0874454-5432-4c67-9a0e-02498471f718")
 	)
 	(wire
 		(pts
@@ -762,7 +778,7 @@
 		(instances
 			(project "PCBA-AUDIO"
 				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
-					(page "12")
+					(page "16")
 				)
 			)
 		)
@@ -828,46 +844,6 @@
 		(pin "ENCODER_CS" input
 			(at 203.2 190.5 0)
 			(uuid "34d519ec-d7aa-4abc-aed1-dfed505e92d6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "FADER_OUT_0" output
-			(at 203.2 157.48 0)
-			(uuid "b17e6ceb-a7df-46c6-8e4c-eeb47ab5298a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "FADER_OUT_1" output
-			(at 203.2 160.02 0)
-			(uuid "287a4a24-2b39-40a4-8388-24828a649954")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "FADER_OUT_2" output
-			(at 203.2 162.56 0)
-			(uuid "11b788d5-f82d-46db-a745-fbda22942179")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "FADER_OUT_3" output
-			(at 203.2 165.1 0)
-			(uuid "88ac96e3-d473-41f2-ab05-1b0c66fe0f73")
 			(effects
 				(font
 					(size 1.27 1.27)
