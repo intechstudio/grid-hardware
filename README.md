@@ -77,6 +77,15 @@ Licence: GPL3
 | TEK2 Classic Frontpanel     | FP-TEK2-CLASSIC       | <img src="https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-TEK2-CLASSIC-3D_top.png" width="150"> | [[STEP]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-TEK2-CLASSIC-3D.step) [[PCB3D]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-TEK2-CLASSIC-blender_export.pcb3d) [[Gerber]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-TEK2-CLASSIC-gerber.zip) |
 | XX16 Test Frontpanel     | FP-XX16-TEST       | <img src="https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-XX16-TEST-3D_top.png" width="150"> | [[STEP]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-XX16-TEST-3D.step) [[PCB3D]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-XX16-TEST-blender_export.pcb3d) [[Gerber]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-electrical/FP-XX16-TEST-gerber.zip) |
 
+## ALU Frontpanel
+| Component                 | Part number          | Preview | Links        |
+|---------------------------|----------------------|---------|--------------|
+| XX16 Alu Frontpanel     | ALU_FP_XX16       | <img src="https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_XX16-BASE.png" width="150"> | [[Download]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_XX16.zip) |
+| BU16 Alu Frontpanel     | ALU_FP_BU16       | <img src="https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_BU16-BASE.png" width="150"> | [[Download]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_BU16.zip) |
+| PBF4 Alu Frontpanel     | ALU_FP_PBF4       | <img src="https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_PBF4-BASE.png" width="150"> | [[Download]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_PBF4.zip) |
+| EF44 Alu Frontpanel     | ALU_FP_EF44       | <img src="https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_EF44-BASE.png" width="150"> | [[Download]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/ALU_FP_EF44.zip) |
+| Lightpipe Combined     | PLASTIC_LIGHTPIPE_COMBINED       | <img src="https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/PLASTIC_LIGHTPIPE_COMBINED.png" width="150"> | [[Download]](https://github.com/intechstudio/grid-hardware/releases/download/nightly-mechanical/PLASTIC_LIGHTPIPE_COMBINED.zip) |
+
 ## Electrical components
 
 | Component                 | Part number          | Preview | Links        |

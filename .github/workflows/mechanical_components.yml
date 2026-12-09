@@ -7,8 +7,10 @@ on:
       - '.github/workflows/mechanical_components.yml'
       - '.github/workflows/deploy_nightly_release.yml'
       - '.github/workflows/freecad_export.py'
+      - '.github/workflows/cadquery_export.py'
       - '.github/workflows/openscad_preview.sh'
       - 'Mechanical/Design/**'
+      - 'Manufacturing/*.py'
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -138,8 +140,61 @@ jobs:
           temp/${{ matrix.component }}.png
         if-no-files-found: warn
 
+  cadquery-export:
+    name: cadquery export
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+        - 'Mechanical/Design/ALU_FP_XX16/ALU_FP_XX16.py'
+        - 'Mechanical/Design/ALU_FP_BU16/ALU_FP_BU16.py'
+        - 'Mechanical/Design/ALU_FP_PBF4/ALU_FP_PBF4.py'
+        - 'Mechanical/Design/ALU_FP_EF44/ALU_FP_EF44.py'
+        - 'Mechanical/Design/PLASTIC_LIGHTPIPE_COMBINED/PLASTIC_LIGHTPIPE_COMBINED.py'
+        - 'Manufacturing/magnet_alignment.py'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Install dependencies
+      run: |
+        pip install cadquery
+        sudo apt-get update
+        sudo apt-get install -y openscad xvfb
+
+    - name: Run cadquery export
+      run: |
+        mkdir -p temp
+        python ./.github/workflows/cadquery_export.py "${{ matrix.script }}" temp
+
+    - name: Generate Preview PNG
+      run: |
+        ./.github/workflows/openscad_preview.sh
+
+    - name: Set Date
+      run: echo "action_date=$(date +'%Y-%m-%d-%H%M')" >> $GITHUB_ENV
+
+    - name: Set artifact name
+      run: echo "artifact_name=$(basename "${{ matrix.script }}" .py)" >> $GITHUB_ENV
+
+    - name: Zip generated artifacts
+      run: |
+        cd temp
+        zip "${{ env.artifact_name }}.zip" *.step *.stl || true
+
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: "result_${{ env.artifact_name }}_${{ env.action_date }}"
+        path: |
+          temp/${{ env.artifact_name }}.zip
+          temp/*.png
+        if-no-files-found: warn
+
   deploy-results:
-    needs: generate-artifacts
+    needs: [generate-artifacts, cadquery-export]
     if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/deploy_nightly_release.yml
     with:
