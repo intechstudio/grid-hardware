@@ -45,6 +45,29 @@ def lip_inner_wall(lip_pos=51.37 - 1, lip_tolerance=0.25):
     return lip_pos - lip_tolerance
 
 
+def led_window_cutouts(
+    grid_offsets, pattern_spacing, led_offset, led_dia,
+    lip_pos=51.37 - 1, lip_tolerance=0.25, window_overlap=0.3,
+):
+    """(x, y, width, height) cutouts for the top-row LED window that bridges
+    into the lip recess. Pass straight into build_base_plate(extra_cutouts=
+    ...) - must be computed before build_base_plate() runs (it needs the
+    plate's own lip_inner_wall) and cut pre-fillet via extra_cutouts rather
+    than as a later cut from a per-channel function like cutLed, which
+    produced a stray sliver face against the already-filleted plate."""
+    wall = lip_inner_wall(lip_pos, lip_tolerance)
+    window_size = led_dia * 0.6
+    top_row_y = max(grid_offsets) * pattern_spacing
+    window_y = max(
+        top_row_y + led_offset + led_dia / 2,
+        wall + window_overlap - window_size / 2,
+    )
+    return [
+        (col * pattern_spacing, window_y, window_size, window_size)
+        for col in grid_offsets
+    ]
+
+
 def build_base_plate(
     up_thickness=UP_THICKNESS,
     down_thickness=DOWN_THICKNESS,

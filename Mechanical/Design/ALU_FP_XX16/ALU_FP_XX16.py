@@ -13,9 +13,9 @@ from ALU_FP_BASE.ALU_FP_BASE import (
     build_base_plate,
     cutGlobalPositioningPins,
     cutPotmeterAndLed,
+    led_window_cutouts,
     lightpipe_bump_dia,
     lightpipe_bump_position,
-    lip_inner_wall as compute_lip_inner_wall,
 )
 
 pattern_spacing = PATTERN_SPACING
@@ -26,22 +26,7 @@ led_offset = 8.5
 # Grid offsets shared by every per-channel feature below (4x4 layout).
 grid_offsets = (-1.5, -0.5, 0.5, 1.5)
 
-# The top-row LED window needs to bridge into the lip recess - computed here,
-# before build_base_plate() runs, so it can be cut pre-fillet via
-# extra_cutouts instead of as a separate cut against the already-filleted
-# plate (which produced a stray sliver face - see cutPotmeter below).
-lip_inner_wall = compute_lip_inner_wall()
-window_size = led_dia*0.6
-window_overlap = 0.3
-top_row_y = max(grid_offsets) * pattern_spacing
-window_y = max(
-    top_row_y + led_offset + led_dia/2,
-    lip_inner_wall + window_overlap - window_size/2,
-)
-window_cutouts = [
-    (col*pattern_spacing, window_y, window_size, window_size)
-    for col in grid_offsets
-]
+window_cutouts = led_window_cutouts(grid_offsets, pattern_spacing, led_offset, led_dia)
 
 base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
 r = base.r
