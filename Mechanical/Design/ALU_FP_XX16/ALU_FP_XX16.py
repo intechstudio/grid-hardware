@@ -6,9 +6,6 @@ if _design_dir not in sys.path:
     sys.path.insert(0, _design_dir)
 
 from ALU_FP_BASE.ALU_FP_BASE import (
-    BUMP0_DIA,
-    BUMP0_POS,
-    BUMP_TOLERANCE,
     PATTERN_SPACING,
     build_base_plate,
     cutGlobalPositioningPins,
@@ -32,15 +29,10 @@ base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cu
 r = base.r
 up_thickness = base.up_thickness
 
-# ===================== USER INTERFACE ======================== #
-bump0_dia = BUMP0_DIA
-bump0_pos = BUMP0_POS
-bump_tolerance = BUMP_TOLERANCE
-
-bump_position = lightpipe_bump_position()
-bump_dia = lightpipe_bump_dia()
-
-r = cutGlobalPositioningPins(r, grid_offsets, pattern_spacing, led_offset, bump_position, bump_dia, bump_tolerance)
+r = cutGlobalPositioningPins(
+    r, grid_offsets, pattern_spacing, led_offset,
+    lightpipe_bump_position(), lightpipe_bump_dia(),
+)
 
 wp = r.faces(">Z").workplane()
 for row_offset in grid_offsets:
@@ -48,7 +40,6 @@ for row_offset in grid_offsets:
         wp = cutPotmeterAndLed(
             wp, col_offset * pattern_spacing, row_offset * pattern_spacing,
             up_thickness, pot_dia, led_dia, led_offset,
-            bump0_pos=bump0_pos, bump0_dia=bump0_dia, bump_tolerance=bump_tolerance,
         )
 r = wp
 
