@@ -8,7 +8,6 @@ if _design_dir not in sys.path:
 from ALU_FP_BASE.ALU_FP_BASE import (
     PATTERN_SPACING,
     build_base_plate,
-    cutLipRecess,
     cutPotmeterAndLed,
     led_window_cutouts,
 )
@@ -30,9 +29,6 @@ for col_offset in po16_x_offsets:
     for row_offset in po16_y_offsets:
         wp = cutPotmeterAndLed(wp, col_offset, row_offset, up_thickness)
 r = wp
-
-# Lip recess cut last, after every per-channel feature already exists.
-r = cutLipRecess(r, base.mag_x, base.mag_y)
 
 
 show_object(r, name="ALU_FP_XX16-BASE")

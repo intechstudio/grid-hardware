@@ -92,6 +92,8 @@ def build_base_plate(
     stud_height=1.05,
     spacer_dia=7 + 0.5,
     lip_pos=51.37 - 1,  # Must subtract the thickness of the INTERFACE board
+    mag_dia=5.5,
+    mag_fillet=0.72,  # measured from model
     lip_tolerance=0.25,
     extra_cutouts=(),  # iterable of (x, y, width, height) rects, cut full-depth
                         # before the shared fillet below - a feature that must
@@ -129,7 +131,12 @@ def build_base_plate(
         .edges("|Z").fillet(corner_fillet)
 
     r = r.faces(">Z").workplane(offset=-up_thickness)\
-        .rarray(pattern_spacing * 2, pattern_spacing * 2, 2, 2).circle(spacer_dia / 2).cutBlind(-10)
+        .rarray(pattern_spacing * 2, pattern_spacing * 2, 2, 2).circle(spacer_dia / 2).cutBlind(-10)\
+        .rarray(mag_x, mag_y, 2, 2).circle(mag_dia / 2 + lip_tolerance).cutBlind(-10)\
+        .rarray(mag_y, mag_x, 2, 2).circle(mag_dia / 2 + lip_tolerance).cutBlind(-10)\
+        .rarray(102, 102, 2, 2).circle(3.5).cutBlind(-10)\
+        .polarArray(lip_pos + 2 - lip_tolerance, 0, 360, 4).rect(4, 95).cutBlind(-10)\
+        .edges("|Z").fillet(mag_fillet - lip_tolerance / 2)
 
     for cx, cy, cw, ch in extra_cutouts:
         # Anchored at z=0 (the internal step, same as the cuts above) - this
@@ -150,35 +157,6 @@ def build_base_plate(
         plate_size=plate_size,
         lip_inner_wall=lip_inner_wall(lip_pos, lip_tolerance),
     )
-
-
-def cutLipRecess(r, mag_x=47 * 2, mag_y=51.7 * 2, mag_dia=5.5, lip_pos=51.37 - 1, lip_tolerance=0.25, mag_fillet=0.72):
-    """Magnet clearance holes, corner (102x102) holes, and the lip recess
-    slots that the interface board sits into. A standalone cut (not part of
-    build_base_plate) so a caller can run it at any point in its own
-    pipeline - e.g. after per-channel holes/studs already exist, not just
-    right after build_base_plate.
-
-    The lip recess's own rounding is applied to the CUTTING TOOL before
-    it's subtracted, not to the resulting cavity's edges afterward: a
-    ".edges('|Z')" selector run on the live solid after other features
-    (per-channel holes, extra_cutouts windows, the magnet-cover studs) are
-    already in place would also catch THEIR straight edges, not just this
-    recess's - this way the fillet only ever touches the lip tool's own
-    edges, regardless of what else has already been cut."""
-    tool = (
-        cq.Workplane("XY").rarray(mag_x, mag_y, 2, 2).circle(mag_dia / 2 + lip_tolerance).extrude(-10)
-        .union(cq.Workplane("XY").rarray(mag_y, mag_x, 2, 2).circle(mag_dia / 2 + lip_tolerance).extrude(-10))
-        .union(cq.Workplane("XY").rarray(102, 102, 2, 2).circle(3.5).extrude(-10))
-    )
-    lip_tool = (
-        cq.Workplane("XY")
-        .polarArray(lip_pos + 2 - lip_tolerance, 0, 360, 4).rect(4, 95).extrude(-10)
-        .edges("|Z").fillet(mag_fillet - lip_tolerance / 2)
-    )
-    tool = tool.union(lip_tool)
-    solid = r.findSolid().cut(tool.val())
-    return r.newObject([solid])
 
 
 # NOTE: wp must stay on the original top-face plane throughout - re-deriving
