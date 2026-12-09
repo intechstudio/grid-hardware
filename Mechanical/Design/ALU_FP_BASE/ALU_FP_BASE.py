@@ -14,10 +14,12 @@ POT_DIA = 8
 LED_DIA = 2.9
 LED_OFFSET = 8.5
 
-# BU16's per-channel button cutout.
+# BU16's per-channel button cutout and grid spacing (buttons need more
+# clearance between centers than the pot/LED grid's PATTERN_SPACING).
 BUTTON_WIDTH = 19
 BUTTON_HEIGHT = 19
 BUTTON_FILLET = 1
+BUTTON_SPACING = 25.876
 
 # PBF4's per-channel fader slot.
 FADER_WIDTH = 2.1

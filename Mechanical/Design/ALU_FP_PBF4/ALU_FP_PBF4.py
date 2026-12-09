@@ -6,6 +6,7 @@ if _design_dir not in sys.path:
     sys.path.insert(0, _design_dir)
 
 from ALU_FP_BASE.ALU_FP_BASE import (
+    BUTTON_SPACING,
     PATTERN_SPACING,
     build_base_plate,
     cutButton,
@@ -16,8 +17,10 @@ from ALU_FP_BASE.ALU_FP_BASE import (
 
 pattern_spacing = PATTERN_SPACING
 
-# 4 channel columns, same spacing as PO16/BU16.
+# Pot/fader columns use the pot/LED grid spacing; the button row uses
+# BU16's own (wider) button spacing instead.
 pbf4_x_offsets = tuple(x * pattern_spacing for x in (-1.5, -0.5, 0.5, 1.5))
+pbf4_button_x_offsets = tuple(x * BUTTON_SPACING for x in (-1.5, -0.5, 0.5, 1.5))
 
 POT_ROW_Y = 40.005
 FADER_ROW_Y = 0
@@ -33,6 +36,7 @@ for x in pbf4_x_offsets:
     wp = cutPotmeterAndLed(wp, x, POT_ROW_Y, up_thickness)
     wp = cutFader(wp, x, FADER_ROW_Y, up_thickness)
     wp = cutLed(wp, x, FADER_LED_Y, up_thickness)
+for x in pbf4_button_x_offsets:
     wp = cutButton(wp, x, BUTTON_ROW_Y, up_thickness)
 r = wp
 
