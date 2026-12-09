@@ -1,8 +1,6 @@
 import os
 import sys
 
-import cadquery as cq
-
 _design_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _design_dir not in sys.path:
     sys.path.insert(0, _design_dir)
@@ -48,9 +46,6 @@ window_cutouts = [
 base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
 r = base.r
 up_thickness = base.up_thickness
-down_thickness = base.down_thickness
-mag_x = base.mag_x
-mag_y = base.mag_y
 
 # ===================== USER INTERFACE ======================== #
 bump0_dia = BUMP0_DIA
