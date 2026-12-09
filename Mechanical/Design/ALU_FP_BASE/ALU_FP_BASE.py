@@ -10,7 +10,7 @@ DOWN_THICKNESS = 1
 PATTERN_SPACING = 26.67
 
 # Front panel per-channel hole dimensions.
-POT_DIA = 8
+POT_DIA = 9.8
 LED_DIA = 2.9
 LED_OFFSET = 8.5
 
