@@ -51,25 +51,26 @@ def lip_inner_wall(lip_pos=51.37 - 1, lip_tolerance=0.25):
 
 
 def led_window_cutouts(
-    grid_offsets, pattern_spacing, led_offset=LED_OFFSET, led_dia=LED_DIA,
+    col_offsets, row_offsets, pattern_spacing, led_offset=LED_OFFSET, led_dia=LED_DIA,
     lip_pos=51.37 - 1, lip_tolerance=0.25, window_overlap=0.3,
 ):
     """(x, y, width, height) cutouts for the top-row LED window that bridges
-    into the lip recess. Pass straight into build_base_plate(extra_cutouts=
-    ...) - must be computed before build_base_plate() runs (it needs the
-    plate's own lip_inner_wall) and cut pre-fillet via extra_cutouts rather
-    than as a later cut from a per-channel function like cutLed, which
-    produced a stray sliver face against the already-filleted plate."""
+    into the lip recess - one per column, at the row nearest the +Y edge.
+    Pass straight into build_base_plate(extra_cutouts=...) - must be
+    computed before build_base_plate() runs (it needs the plate's own
+    lip_inner_wall) and cut pre-fillet via extra_cutouts rather than as a
+    later cut from a per-channel function like cutLed, which produced a
+    stray sliver face against the already-filleted plate."""
     wall = lip_inner_wall(lip_pos, lip_tolerance)
     window_size = led_dia * 0.6
-    top_row_y = max(grid_offsets) * pattern_spacing
+    top_row_y = max(row_offsets) * pattern_spacing
     window_y = max(
         top_row_y + led_offset + led_dia / 2,
         wall + window_overlap - window_size / 2,
     )
     return [
         (col * pattern_spacing, window_y, window_size, window_size)
-        for col in grid_offsets
+        for col in col_offsets
     ]
 
 
@@ -205,7 +206,7 @@ def cutPotmeterAndLed(
     return wp
 
 
-def cutGlobalPositioningPins(r, grid_offsets, pattern_spacing, bump_position, bump_dia, led_offset=LED_OFFSET, bump_tolerance=BUMP_TOLERANCE):
+def cutGlobalPositioningPins(r, row_offsets, pattern_spacing, bump_position, bump_dia, led_offset=LED_OFFSET, bump_tolerance=BUMP_TOLERANCE):
     # Lightpipe-bridge positioning-pin clearance: not tied to the per-channel
     # grid (x = +-pattern_spacing matches the bridge's own spacing, not any
     # of the 4 channel columns), so this is a standalone, one-shot cut rather
@@ -215,7 +216,7 @@ def cutGlobalPositioningPins(r, grid_offsets, pattern_spacing, bump_position, bu
     bump_row_y = led_offset - bump_position + 1.5 / 2
     tool = None
     for col_sign in (-1, 1):
-        for row_offset in grid_offsets:
+        for row_offset in row_offsets:
             circle = (
                 cq.Workplane("XY")
                 .center(col_sign * pattern_spacing, bump_row_y + row_offset * pattern_spacing)

@@ -17,20 +17,21 @@ from ALU_FP_BASE.ALU_FP_BASE import (
 
 pattern_spacing = PATTERN_SPACING
 
-# Grid offsets shared by every per-channel feature below (4x4 layout).
-grid_offsets = (-1.5, -0.5, 0.5, 1.5)
+# PO16's per-channel grid layout (4x4).
+po16_x_offsets = (-1.5, -0.5, 0.5, 1.5)
+po16_y_offsets = (-1.5, -0.5, 0.5, 1.5)
 
-window_cutouts = led_window_cutouts(grid_offsets, pattern_spacing)
+window_cutouts = led_window_cutouts(po16_x_offsets, po16_y_offsets, pattern_spacing)
 
 base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
 r = base.r
 up_thickness = base.up_thickness
 
-r = cutGlobalPositioningPins(r, grid_offsets, pattern_spacing, lightpipe_bump_position(), lightpipe_bump_dia())
+r = cutGlobalPositioningPins(r, po16_y_offsets, pattern_spacing, lightpipe_bump_position(), lightpipe_bump_dia())
 
 wp = r.faces(">Z").workplane()
-for row_offset in grid_offsets:
-    for col_offset in grid_offsets:
+for row_offset in po16_y_offsets:
+    for col_offset in po16_x_offsets:
         wp = cutPotmeterAndLed(wp, col_offset * pattern_spacing, row_offset * pattern_spacing, up_thickness)
 r = wp
 
