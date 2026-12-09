@@ -3,10 +3,14 @@ import sys
 
 import cadquery as cq
 
-script_path = sys.argv[1]
+script_path = os.path.abspath(sys.argv[1])
 out_dir = sys.argv[2] if len(sys.argv) > 2 else "temp"
 
 os.makedirs(out_dir, exist_ok=True)
+
+# Match plain `python script.py` import semantics, so a script can import
+# sibling modules (e.g. a shared base plate) the same way it would in cq-editor.
+sys.path.insert(0, os.path.dirname(script_path))
 
 exported = []
 

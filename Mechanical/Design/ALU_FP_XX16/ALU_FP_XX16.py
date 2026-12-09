@@ -1,77 +1,50 @@
+import os
+import sys
+
 import cadquery as cq
-up_thickness = 1
-down_thickness = 1
-corner_fillet = 0.35
+
+_design_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _design_dir not in sys.path:
+    sys.path.insert(0, _design_dir)
+
+from ALU_FP_BASE.ALU_FP_BASE import build_base_plate, lip_inner_wall as compute_lip_inner_wall
+
 pattern_spacing = 26.67
+pot_dia = 8
+led_dia = 2.9
+led_offset = 8.5
 
-plate_size = 104.3
+# Grid offsets shared by every per-channel feature below (4x4 layout).
+grid_offsets = (-1.5, -0.5, 0.5, 1.5)
 
-bolt_dia = 1.6 + 0.2
-bolt_spacing = 100
-
-mag_x = 47*2
-mag_y = 51.7*2
-
-# Define the 2D profile points for the magnet covering stud relative to the magnet position
-stud_base_width=3
-stud_top_width=1.8
-stud_height=1.05
-
-points = [
-    (stud_base_width/2, 0),
-    (stud_top_width/2, stud_height),
-    (-stud_top_width/2, stud_height),
-    (-stud_base_width/2, 0)
+# The top-row LED window needs to bridge into the lip recess - computed here,
+# before build_base_plate() runs, so it can be cut pre-fillet via
+# extra_cutouts instead of as a separate cut against the already-filleted
+# plate (which produced a stray sliver face - see cutPotmeter below).
+lip_inner_wall = compute_lip_inner_wall()
+window_size = led_dia*0.6
+window_overlap = 0.3
+top_row_y = max(grid_offsets) * pattern_spacing
+window_y = max(
+    top_row_y + led_offset + led_dia/2,
+    lip_inner_wall + window_overlap - window_size/2,
+)
+window_cutouts = [
+    (col*pattern_spacing, window_y, window_size, window_size)
+    for col in grid_offsets
 ]
 
-# Build the solid
-stud = (
-    cq.Workplane("XY")
-    .center(mag_x/2, mag_y/2)
-    .polyline(points)
-    .close()
-    .extrude(up_thickness)
-)
-
-# Union it with the mirror of itself
-stud = stud.union(stud.mirror("YZ"))
-
-# Apply a polar patter
-for angle in (90, 180, 270):
-    stud = stud.union(stud.rotate((0, 0, 0), (0, 0, 1), angle))
-    
-    
-# base plate
-r = cq.Workplane("XY").rect(plate_size, plate_size).extrude(up_thickness)\
-    .faces("<Z").extrude(-down_thickness).workplane().rarray(bolt_spacing, bolt_spacing, 2, 2).hole(bolt_dia)\
-    .edges("|Z").fillet(corner_fillet)
-
-# ===================== DOWN THICKNESS ======================== #
-
-spacer_dia = 7 + 0.5
-lip_pos = 51.37 - 1 # Must subtract the thickness of the INTERFACE board
-mag_dia = 5.5
-mag_fillet = 0.72 #measured from model
-lip_tolerance=0.25
-
-r = r.faces(">Z").workplane(offset=-up_thickness)\
-    .rarray(pattern_spacing*2, pattern_spacing*2, 2, 2).circle(spacer_dia/2).cutBlind(-10)\
-    .rarray(mag_x, mag_y, 2, 2).circle(mag_dia/2+lip_tolerance).cutBlind(-10)\
-    .rarray(mag_y, mag_x, 2, 2).circle(mag_dia/2+lip_tolerance).cutBlind(-10)\
-    .rarray(102, 102, 2, 2).circle(3.5).cutBlind(-10)\
-    .polarArray(lip_pos+2-lip_tolerance,0,360,4).rect(4,95).cutBlind(-10)\
-    .edges("|Z").fillet(mag_fillet-lip_tolerance/2)
-
-r = r.union(stud)
+base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
+r = base.r
+up_thickness = base.up_thickness
+down_thickness = base.down_thickness
+mag_x = base.mag_x
+mag_y = base.mag_y
 
 # ===================== USER INTERFACE ======================== #
 bump0_dia = 1.5
 bump0_pos = 5
 
-
-pot_dia = 8
-led_dia = 2.9
-led_offset = 8.5
 
 slot_inner_dia = 7.5
 slot_inner_len = 12.5
@@ -84,20 +57,57 @@ bump_dia = (slot_outter_dia- slot_inner_dia)/2
 
 bump_tolerance = 0.2
 
-r = r.faces(">Z").workplane(offset=-up_thickness).center(-bump0_pos,led_offset).rarray(pattern_spacing, pattern_spacing, 4, 4).circle(bump0_dia/2+bump_tolerance)\
-    .center(2*bump0_pos, 0).rarray(pattern_spacing, pattern_spacing, 4, 4).circle(bump0_dia/2+bump_tolerance).center(-bump0_pos,-led_offset).cutBlind(-20)
+# r = r.faces(">Z").workplane(offset=-up_thickness).center(-bump0_pos,led_offset).rarray(pattern_spacing, pattern_spacing, 4, 4).circle(bump0_dia/2+bump_tolerance)\
+#     .center(2*bump0_pos, 0).rarray(pattern_spacing, pattern_spacing, 4, 4).circle(bump0_dia/2+bump_tolerance).center(-bump0_pos,-led_offset).cutBlind(-20)
 
-r = r.faces(">Z").workplane(offset=-up_thickness).center(0,led_offset-bump_position+1.5/2).rarray(pattern_spacing*2, pattern_spacing, 2, 4).circle(bump_dia/2+bump_tolerance)\
-    .center(0,-led_offset+bump_position-1.5/2).cutBlind(-20)
+# r = r.faces(">Z").workplane(offset=-up_thickness).center(0,led_offset-bump_position+1.5/2).rarray(pattern_spacing*2, pattern_spacing, 2, 4).circle(bump_dia/2+bump_tolerance)\
+#     .center(0,-led_offset+bump_position-1.5/2).cutBlind(-20)
     
     
 
-r = r.faces(">Z").workplane()\
-    .rarray(pattern_spacing, pattern_spacing, 4, 4).hole(pot_dia)\
-    .center(0,led_offset).rarray(pattern_spacing, pattern_spacing, 4, 4).hole(led_dia)\
-    .faces(">Z").workplane(offset=-up_thickness).center(0,led_dia/2 + 3*pattern_spacing/2).rarray(pattern_spacing, pattern_spacing, 4, 1).rect(led_dia*0.6, led_dia*0.6).cutBlind(-10)
+# NOTE: wp must stay on the original top-face plane throughout - re-deriving
+# it via .faces(">Z") after a cut is unreliable once the top face is no longer
+# symmetric (face selection silently jumps to the wrong coplanar face).
+# Each cut tool is anchored at the real top surface (z=up_thickness), not z=0
+# (the internal step) - cq.Workplane("XY") alone sits at z=0, so extruding -10
+# from there misses the up_thickness layer entirely and leaves the hole
+# half-plugged.
+
+def cutPotmeter(wp, x, y):
+    tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(pot_dia/2).extrude(-10)
+    solid = wp.findSolid().cut(tool.val())
+    return wp.newObject([solid])
+
+def cutLed(wp, x, y):
+    tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(led_dia/2).extrude(-10)
+    solid = wp.findSolid().cut(tool.val())
+    return wp.newObject([solid])
+
+pin_dia = 2.5
+pin_dy = 6
+
+def cutPositioningPin(wp, x, y):
+    # Blind hole for the potmeter's positioning pin: anchored at z=0 (the
+    # internal step), not up_thickness - it only needs to reach down through
+    # down_thickness, same reference as the lip recess/magnet holes/window.
+    tool = cq.Workplane("XY").center(x, y - pin_dy).circle(pin_dia/2).extrude(-10)
+    solid = wp.findSolid().cut(tool.val())
+    return wp.newObject([solid])
+
+def cutPotmeterAndLed(wp, x, y):
+    wp = cutPotmeter(wp, x, y)
+    wp = cutLed(wp, x, y + led_offset)
+    wp = cutPositioningPin(wp, x, y)
+    return wp
+
+wp = r.faces(">Z").workplane()
+for row_offset in grid_offsets:
+    for col_offset in grid_offsets:
+        wp = cutPotmeterAndLed(wp, col_offset * pattern_spacing, row_offset * pattern_spacing)
+r = wp
 
 
+show_object(r, name="ALU_FP_XX16-BASE")
 # ====================== LIGHTPIPE =========================== #
 
 # 0.2 is the support breakaway tolerance
@@ -164,5 +174,3 @@ results = [result.translate((0, i * 7, 0)) for i in range(4)]
 unioned = results[0]
 for re in results[1:]:
     unioned = unioned.union(re)
-
-show_object(r, name="ALU_FP_XX16-BASE")
