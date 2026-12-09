@@ -77,7 +77,6 @@ def cutGlobalPositioningPins(r):
             tool = circle if tool is None else tool.union(circle)
     return r.newObject([r.findSolid().cut(tool.val())])
 
-r = cutGlobalPositioningPins(r)
 
 # NOTE: wp must stay on the original top-face plane throughout - re-deriving
 # it via .faces(">Z") after a cut is unreliable once the top face is no longer
@@ -125,6 +124,9 @@ def cutPotmeterAndLed(wp, x, y):
     wp = cutPotmeter(wp, x, y)
     wp = cutLed(wp, x, y + led_offset)
     return wp
+
+
+r = cutGlobalPositioningPins(r)
 
 wp = r.faces(">Z").workplane()
 for row_offset in grid_offsets:
