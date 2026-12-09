@@ -13,6 +13,7 @@ from ALU_FP_BASE.ALU_FP_BASE import (
     cutFader,
     cutLed,
     cutPotmeterAndLed,
+    led_window_cutouts,
 )
 
 pattern_spacing = PATTERN_SPACING
@@ -27,7 +28,12 @@ FADER_ROW_Y = 0
 FADER_LED_Y = 25
 BUTTON_ROW_Y = -38.814
 
-base = build_base_plate(pattern_spacing=pattern_spacing)
+# LED window bridging into the lip recess, one per pot column - must be
+# cut pre-fillet via extra_cutouts (see led_window_cutouts' own docstring
+# for why).
+window_cutouts = led_window_cutouts(pbf4_x_offsets, [POT_ROW_Y])
+
+base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
 r = base.r
 up_thickness = base.up_thickness
 
