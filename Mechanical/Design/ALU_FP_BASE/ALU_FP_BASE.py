@@ -51,25 +51,27 @@ def lip_inner_wall(lip_pos=51.37 - 1, lip_tolerance=0.25):
 
 
 def led_window_cutouts(
-    col_offsets, row_offsets, pattern_spacing, led_offset=LED_OFFSET, led_dia=LED_DIA,
+    col_offsets, row_offsets, led_offset=LED_OFFSET, led_dia=LED_DIA,
     lip_pos=51.37 - 1, lip_tolerance=0.25, window_overlap=0.3,
 ):
     """(x, y, width, height) cutouts for the top-row LED window that bridges
     into the lip recess - one per column, at the row nearest the +Y edge.
-    Pass straight into build_base_plate(extra_cutouts=...) - must be
-    computed before build_base_plate() runs (it needs the plate's own
-    lip_inner_wall) and cut pre-fillet via extra_cutouts rather than as a
-    later cut from a per-channel function like cutLed, which produced a
-    stray sliver face against the already-filleted plate."""
+    col_offsets/row_offsets are absolute mm positions (already multiplied by
+    pattern_spacing by the caller), not unitless grid indices. Pass straight
+    into build_base_plate(extra_cutouts=...) - must be computed before
+    build_base_plate() runs (it needs the plate's own lip_inner_wall) and
+    cut pre-fillet via extra_cutouts rather than as a later cut from a
+    per-channel function like cutLed, which produced a stray sliver face
+    against the already-filleted plate."""
     wall = lip_inner_wall(lip_pos, lip_tolerance)
     window_size = led_dia * 0.6
-    top_row_y = max(row_offsets) * pattern_spacing
+    top_row_y = max(row_offsets)
     window_y = max(
         top_row_y + led_offset + led_dia / 2,
         wall + window_overlap - window_size / 2,
     )
     return [
-        (col * pattern_spacing, window_y, window_size, window_size)
+        (col, window_y, window_size, window_size)
         for col in col_offsets
     ]
 
@@ -213,13 +215,17 @@ def cutGlobalPositioningPins(r, row_offsets, pattern_spacing, bump_position, bum
     # than a per-point function like cutPotmeter/cutLed. Built on independent
     # cq.Workplane("XY") tools + one .cut(), not .faces(">Z") re-derived
     # mid-chain, for the same reason cutPotmeter/cutLed are.
+    # row_offsets are absolute mm positions (already multiplied by
+    # pattern_spacing by the caller); pattern_spacing itself is still needed
+    # separately for the bridge's own X spacing (col_sign), unrelated to the
+    # row grid.
     bump_row_y = led_offset - bump_position + 1.5 / 2
     tool = None
     for col_sign in (-1, 1):
         for row_offset in row_offsets:
             circle = (
                 cq.Workplane("XY")
-                .center(col_sign * pattern_spacing, bump_row_y + row_offset * pattern_spacing)
+                .center(col_sign * pattern_spacing, bump_row_y + row_offset)
                 .circle(bump_dia / 2 + bump_tolerance)
                 .extrude(-20)
             )
