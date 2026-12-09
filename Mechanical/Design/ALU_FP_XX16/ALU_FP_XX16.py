@@ -8,11 +8,8 @@ if _design_dir not in sys.path:
 from ALU_FP_BASE.ALU_FP_BASE import (
     PATTERN_SPACING,
     build_base_plate,
-    cutGlobalPositioningPins,
     cutPotmeterAndLed,
     led_window_cutouts,
-    lightpipe_bump_dia,
-    lightpipe_bump_position,
 )
 
 pattern_spacing = PATTERN_SPACING
@@ -26,8 +23,6 @@ window_cutouts = led_window_cutouts(po16_x_offsets, po16_y_offsets)
 base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
 r = base.r
 up_thickness = base.up_thickness
-
-r = cutGlobalPositioningPins(r, po16_y_offsets, pattern_spacing, lightpipe_bump_position(), lightpipe_bump_dia())
 
 wp = r.faces(">Z").workplane()
 for col_offset in po16_x_offsets:

@@ -17,8 +17,6 @@ from ALU_FP_BASE.ALU_FP_BASE import (
     SLOT_OUTER_DIA,
     SLOT_OUTER_LEN,
     UP_THICKNESS,
-    lightpipe_bump_dia,
-    lightpipe_bump_position,
 )
 
 # Shared with the front panel (ALU_FP_XX16) - sourced from ALU_FP_BASE so the
@@ -35,8 +33,6 @@ slot_inner_offset = (slot_inner_len - slot_inner_dia) / 2
 slot_outter_dia = SLOT_OUTER_DIA
 slot_outter_len = SLOT_OUTER_LEN
 slot_outter_offset = (slot_outter_len - slot_outter_dia) / 2
-bump_position = lightpipe_bump_position()
-bump_dia = lightpipe_bump_dia()
 
 # ====================== LIGHTPIPE =========================== #
 
@@ -82,7 +78,6 @@ led_bridge = (
     .faces(">Y").workplane().rarray(pattern_spacing,0,2,1).rect(10,10).cutBlind(-10)
 )
 
-led_bridge = led_bridge.faces(">Z").workplane().center(0,-bump_position).rarray(pattern_spacing*2,0,2,1).circle(bump_dia/2).extrude(down_thickness)
 # start with your single piece
 
 # make an array of 4 parts, pattern_spacing mm apart in X

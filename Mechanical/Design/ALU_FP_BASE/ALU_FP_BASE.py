@@ -35,25 +35,11 @@ BUMP0_POS = 5
 BUMP0_DIA = 1.5
 BUMP_TOLERANCE = 0.2
 
-# The lightpipe bridge's locating slot/bump pair, and the matching clearance
-# holes cutGlobalPositioningPins cuts into the panel for it.
+# The lightpipe bridge's locating slot/bump pair.
 SLOT_INNER_DIA = 7.5
 SLOT_INNER_LEN = 12.5
 SLOT_OUTER_DIA = 7.5 + 1.5 * 2
 SLOT_OUTER_LEN = 15
-
-
-def lightpipe_bump_position(
-    inner_dia=SLOT_INNER_DIA, inner_len=SLOT_INNER_LEN,
-    outer_dia=SLOT_OUTER_DIA, outer_len=SLOT_OUTER_LEN,
-):
-    inner_offset = (inner_len - inner_dia) / 2
-    outer_offset = (outer_len - outer_dia) / 2
-    return (outer_offset / 2 + outer_len / 2 + inner_offset / 2 + inner_len / 2) / 2
-
-
-def lightpipe_bump_dia(inner_dia=SLOT_INNER_DIA, outer_dia=SLOT_OUTER_DIA):
-    return (outer_dia - inner_dia) / 2
 
 
 def lip_inner_wall(lip_pos=51.37 - 1, lip_tolerance=0.25):
@@ -259,26 +245,3 @@ def cutFader(wp, x, y, up_thickness, fader_width=FADER_WIDTH, fader_height=FADER
     return wp.newObject([solid])
 
 
-def cutGlobalPositioningPins(r, row_offsets, pattern_spacing, bump_position, bump_dia, led_offset=LED_OFFSET, bump_tolerance=BUMP_TOLERANCE):
-    # Lightpipe-bridge positioning-pin clearance: not tied to the per-channel
-    # grid (x = +-pattern_spacing matches the bridge's own spacing, not any
-    # of the 4 channel columns), so this is a standalone, one-shot cut rather
-    # than a per-point function like cutPotmeter/cutLed. Built on independent
-    # cq.Workplane("XY") tools + one .cut(), not .faces(">Z") re-derived
-    # mid-chain, for the same reason cutPotmeter/cutLed are.
-    # row_offsets are absolute mm positions (already multiplied by
-    # pattern_spacing by the caller); pattern_spacing itself is still needed
-    # separately for the bridge's own X spacing (col_sign), unrelated to the
-    # row grid.
-    bump_row_y = led_offset - bump_position + 1.5 / 2
-    tool = None
-    for col_sign in (-1, 1):
-        for row_offset in row_offsets:
-            circle = (
-                cq.Workplane("XY")
-                .center(col_sign * pattern_spacing, bump_row_y + row_offset)
-                .circle(bump_dia / 2 + bump_tolerance)
-                .extrude(-20)
-            )
-            tool = circle if tool is None else tool.union(circle)
-    return r.newObject([r.findSolid().cut(tool.val())])
