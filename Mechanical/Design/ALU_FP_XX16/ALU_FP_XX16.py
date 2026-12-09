@@ -30,8 +30,8 @@ up_thickness = base.up_thickness
 r = cutGlobalPositioningPins(r, po16_y_offsets, pattern_spacing, lightpipe_bump_position(), lightpipe_bump_dia())
 
 wp = r.faces(">Z").workplane()
-for row_offset in po16_y_offsets:
-    for col_offset in po16_x_offsets:
+for col_offset in po16_x_offsets:
+    for row_offset in po16_y_offsets:
         wp = cutPotmeterAndLed(wp, col_offset, row_offset, up_thickness)
 r = wp
 
