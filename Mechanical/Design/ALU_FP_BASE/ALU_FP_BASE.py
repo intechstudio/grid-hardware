@@ -9,6 +9,11 @@ UP_THICKNESS = 1
 DOWN_THICKNESS = 1
 PATTERN_SPACING = 26.67
 
+# Front panel per-channel hole dimensions.
+POT_DIA = 8
+LED_DIA = 2.9
+LED_OFFSET = 8.5
+
 # Front panel clearance holes (cutLed) and the lightpipe's own physical bumps
 # must match exactly to fit together.
 BUMP0_POS = 5
@@ -46,7 +51,7 @@ def lip_inner_wall(lip_pos=51.37 - 1, lip_tolerance=0.25):
 
 
 def led_window_cutouts(
-    grid_offsets, pattern_spacing, led_offset, led_dia,
+    grid_offsets, pattern_spacing, led_offset=LED_OFFSET, led_dia=LED_DIA,
     lip_pos=51.37 - 1, lip_tolerance=0.25, window_overlap=0.3,
 ):
     """(x, y, width, height) cutouts for the top-row LED window that bridges
@@ -158,7 +163,7 @@ def build_base_plate(
 # from there misses the up_thickness layer entirely and leaves the hole
 # half-plugged.
 
-def cutPotmeter(wp, x, y, up_thickness, pot_dia, pin_dia=2.5, pin_dy=6):
+def cutPotmeter(wp, x, y, up_thickness, pot_dia=POT_DIA, pin_dia=2.5, pin_dy=6):
     tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(pot_dia / 2).extrude(-10)
     solid = wp.findSolid().cut(tool.val())
     wp = wp.newObject([solid])
@@ -174,7 +179,7 @@ def cutPotmeter(wp, x, y, up_thickness, pot_dia, pin_dia=2.5, pin_dy=6):
     return wp.newObject([solid])
 
 
-def cutLed(wp, x, y, up_thickness, led_dia, bump0_pos=BUMP0_POS, bump0_dia=BUMP0_DIA, bump_tolerance=BUMP_TOLERANCE):
+def cutLed(wp, x, y, up_thickness, led_dia=LED_DIA, bump0_pos=BUMP0_POS, bump0_dia=BUMP0_DIA, bump_tolerance=BUMP_TOLERANCE):
     tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(led_dia / 2).extrude(-10)
     solid = wp.findSolid().cut(tool.val())
     wp = wp.newObject([solid])
@@ -192,7 +197,7 @@ def cutLed(wp, x, y, up_thickness, led_dia, bump0_pos=BUMP0_POS, bump0_dia=BUMP0
 
 
 def cutPotmeterAndLed(
-    wp, x, y, up_thickness, pot_dia, led_dia, led_offset,
+    wp, x, y, up_thickness, pot_dia=POT_DIA, led_dia=LED_DIA, led_offset=LED_OFFSET,
     pin_dia=2.5, pin_dy=6, bump0_pos=BUMP0_POS, bump0_dia=BUMP0_DIA, bump_tolerance=BUMP_TOLERANCE,
 ):
     wp = cutPotmeter(wp, x, y, up_thickness, pot_dia, pin_dia, pin_dy)
@@ -200,7 +205,7 @@ def cutPotmeterAndLed(
     return wp
 
 
-def cutGlobalPositioningPins(r, grid_offsets, pattern_spacing, led_offset, bump_position, bump_dia, bump_tolerance=BUMP_TOLERANCE):
+def cutGlobalPositioningPins(r, grid_offsets, pattern_spacing, bump_position, bump_dia, led_offset=LED_OFFSET, bump_tolerance=BUMP_TOLERANCE):
     # Lightpipe-bridge positioning-pin clearance: not tied to the per-channel
     # grid (x = +-pattern_spacing matches the bridge's own spacing, not any
     # of the 4 channel columns), so this is a standalone, one-shot cut rather
