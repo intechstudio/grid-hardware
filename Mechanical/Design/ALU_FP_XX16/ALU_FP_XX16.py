@@ -20,7 +20,7 @@ po16_y_offsets = tuple(y * pattern_spacing for y in (-1.5, -0.5, 0.5, 1.5))
 
 window_cutouts = led_window_cutouts(po16_x_offsets, po16_y_offsets)
 
-base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
+base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts, cut_lip_recess=False)
 r = base.r
 up_thickness = base.up_thickness
 

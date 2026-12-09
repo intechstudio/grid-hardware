@@ -100,6 +100,9 @@ def build_base_plate(
                         # reach into the lip recess (e.g. a window bridging
                         # into it) belongs here, not as a later separate cut
                         # against the already-filleted plate.
+    cut_lip_recess=True,  # set False to temporarily omit the lip recess cut
+                           # (e.g. to inspect the plate without it) without
+                           # touching the rest of the feature set.
 ):
     # Define the 2D profile points for the magnet covering stud relative to the magnet position
     points = [
@@ -130,13 +133,16 @@ def build_base_plate(
         .faces("<Z").extrude(-down_thickness).workplane().rarray(bolt_spacing, bolt_spacing, 2, 2).hole(bolt_dia)\
         .edges("|Z").fillet(corner_fillet)
 
-    r = r.faces(">Z").workplane(offset=-up_thickness)\
+    wp = r.faces(">Z").workplane(offset=-up_thickness)\
         .rarray(pattern_spacing * 2, pattern_spacing * 2, 2, 2).circle(spacer_dia / 2).cutBlind(-10)\
         .rarray(mag_x, mag_y, 2, 2).circle(mag_dia / 2 + lip_tolerance).cutBlind(-10)\
         .rarray(mag_y, mag_x, 2, 2).circle(mag_dia / 2 + lip_tolerance).cutBlind(-10)\
-        .rarray(102, 102, 2, 2).circle(3.5).cutBlind(-10)\
-        .polarArray(lip_pos + 2 - lip_tolerance, 0, 360, 4).rect(4, 95).cutBlind(-10)\
-        .edges("|Z").fillet(mag_fillet - lip_tolerance / 2)
+        .rarray(102, 102, 2, 2).circle(3.5).cutBlind(-10)
+
+    if cut_lip_recess:
+        wp = wp.polarArray(lip_pos + 2 - lip_tolerance, 0, 360, 4).rect(4, 95).cutBlind(-10)
+
+    r = wp.edges("|Z").fillet(mag_fillet - lip_tolerance / 2)
 
     for cx, cy, cw, ch in extra_cutouts:
         # Anchored at z=0 (the internal step, same as the cuts above) - this
