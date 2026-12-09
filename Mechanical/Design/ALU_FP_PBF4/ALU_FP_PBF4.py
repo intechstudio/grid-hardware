@@ -12,6 +12,7 @@ from ALU_FP_BASE.ALU_FP_BASE import (
     cutButton,
     cutFader,
     cutLed,
+    cutLipRecess,
     cutPotmeterAndLed,
     led_window_cutouts,
 )
@@ -36,6 +37,8 @@ window_cutouts = led_window_cutouts(pbf4_x_offsets, [POT_ROW_Y])
 base = build_base_plate(pattern_spacing=pattern_spacing, extra_cutouts=window_cutouts)
 r = base.r
 up_thickness = base.up_thickness
+
+r = cutLipRecess(r, base.mag_x, base.mag_y)
 
 wp = r.faces(">Z").workplane()
 for x in pbf4_x_offsets:

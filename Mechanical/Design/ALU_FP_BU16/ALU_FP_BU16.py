@@ -10,6 +10,7 @@ from ALU_FP_BASE.ALU_FP_BASE import (
     PATTERN_SPACING,
     build_base_plate,
     cutButton,
+    cutLipRecess,
 )
 
 pattern_spacing = PATTERN_SPACING
@@ -21,6 +22,8 @@ bu16_y_offsets = tuple(y * BUTTON_SPACING for y in (-1.5, -0.5, 0.5, 1.5))
 base = build_base_plate(pattern_spacing=pattern_spacing)
 r = base.r
 up_thickness = base.up_thickness
+
+r = cutLipRecess(r, base.mag_x, base.mag_y)
 
 wp = r.faces(">Z").workplane()
 for col_offset in bu16_x_offsets:
