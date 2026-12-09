@@ -57,13 +57,27 @@ bump_dia = (slot_outter_dia- slot_inner_dia)/2
 
 bump_tolerance = 0.2
 
-# r = r.faces(">Z").workplane(offset=-up_thickness).center(-bump0_pos,led_offset).rarray(pattern_spacing, pattern_spacing, 4, 4).circle(bump0_dia/2+bump_tolerance)\
-#     .center(2*bump0_pos, 0).rarray(pattern_spacing, pattern_spacing, 4, 4).circle(bump0_dia/2+bump_tolerance).center(-bump0_pos,-led_offset).cutBlind(-20)
+def cutGlobalPositioningPins(r):
+    # Lightpipe-bridge positioning-pin clearance: not tied to the per-channel
+    # grid (x = +-pattern_spacing matches the bridge's own spacing, not any
+    # of the 4 channel columns), so this is a standalone, one-shot cut rather
+    # than a per-point function like cutPositioningPin. Built on independent
+    # cq.Workplane("XY") tools + one .cut(), not .faces(">Z") re-derived
+    # mid-chain, for the same reason cutPotmeter/cutLed/cutPositioningPin are.
+    bump_row_y = led_offset - bump_position + 1.5/2
+    tool = None
+    for col_sign in (-1, 1):
+        for row_offset in grid_offsets:
+            circle = (
+                cq.Workplane("XY")
+                .center(col_sign*pattern_spacing, bump_row_y + row_offset*pattern_spacing)
+                .circle(bump_dia/2 + bump_tolerance)
+                .extrude(-20)
+            )
+            tool = circle if tool is None else tool.union(circle)
+    return r.newObject([r.findSolid().cut(tool.val())])
 
-# r = r.faces(">Z").workplane(offset=-up_thickness).center(0,led_offset-bump_position+1.5/2).rarray(pattern_spacing*2, pattern_spacing, 2, 4).circle(bump_dia/2+bump_tolerance)\
-#     .center(0,-led_offset+bump_position-1.5/2).cutBlind(-20)
-    
-    
+r = cutGlobalPositioningPins(r)
 
 # NOTE: wp must stay on the original top-face plane throughout - re-deriving
 # it via .faces(">Z") after a cut is unreliable once the top face is no longer
@@ -73,31 +87,43 @@ bump_tolerance = 0.2
 # from there misses the up_thickness layer entirely and leaves the hole
 # half-plugged.
 
+pin_dia = 2.5
+pin_dy = 6
+
 def cutPotmeter(wp, x, y):
     tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(pot_dia/2).extrude(-10)
     solid = wp.findSolid().cut(tool.val())
+    wp = wp.newObject([solid])
+
+    # Blind hole for the potmeter's positioning pin, 6mm below center.
+    # Anchored at z=0 (the internal step), not up_thickness - it only needs
+    # to reach down through down_thickness, same reference as the lip
+    # recess/magnet holes/window. Cut separately from the pot hole above,
+    # not fused into one tool - different Z anchors/extents fused together
+    # is what produced the corner-dependent sliver face fixed earlier.
+    pin_tool = cq.Workplane("XY").center(x, y - pin_dy).circle(pin_dia/2).extrude(-10)
+    solid = wp.findSolid().cut(pin_tool.val())
     return wp.newObject([solid])
 
 def cutLed(wp, x, y):
     tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(led_dia/2).extrude(-10)
     solid = wp.findSolid().cut(tool.val())
-    return wp.newObject([solid])
+    wp = wp.newObject([solid])
 
-pin_dia = 2.5
-pin_dy = 6
-
-def cutPositioningPin(wp, x, y):
-    # Blind hole for the potmeter's positioning pin: anchored at z=0 (the
-    # internal step), not up_thickness - it only needs to reach down through
-    # down_thickness, same reference as the lip recess/magnet holes/window.
-    tool = cq.Workplane("XY").center(x, y - pin_dy).circle(pin_dia/2).extrude(-10)
-    solid = wp.findSolid().cut(tool.val())
+    # Bump-clearance holes flanking the LED, +-bump0_pos in X at the LED's own
+    # Y. Blind (anchored z=0, not up_thickness) and cut separately from the
+    # LED hole above - fusing features with different Z anchors into one tool
+    # is what produced the corner-dependent sliver face fixed earlier.
+    bump_tool = (
+        cq.Workplane("XY").center(x - bump0_pos, y).circle(bump0_dia/2 + bump_tolerance).extrude(-20)
+        .union(cq.Workplane("XY").center(x + bump0_pos, y).circle(bump0_dia/2 + bump_tolerance).extrude(-20))
+    )
+    solid = wp.findSolid().cut(bump_tool.val())
     return wp.newObject([solid])
 
 def cutPotmeterAndLed(wp, x, y):
     wp = cutPotmeter(wp, x, y)
     wp = cutLed(wp, x, y + led_offset)
-    wp = cutPositioningPin(wp, x, y)
     return wp
 
 wp = r.faces(">Z").workplane()
