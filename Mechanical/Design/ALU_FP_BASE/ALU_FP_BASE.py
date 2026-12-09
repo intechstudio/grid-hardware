@@ -2,6 +2,39 @@ from types import SimpleNamespace
 
 import cadquery as cq
 
+# Shared plate/lightpipe parameters - single source of truth for values that
+# multiple projects (the front panel and the lightpipe) both depend on, so
+# they can't silently drift apart between files.
+UP_THICKNESS = 1
+DOWN_THICKNESS = 1
+PATTERN_SPACING = 26.67
+
+# Front panel clearance holes (cutLed) and the lightpipe's own physical bumps
+# must match exactly to fit together.
+BUMP0_POS = 5
+BUMP0_DIA = 1.5
+BUMP_TOLERANCE = 0.2
+
+# The lightpipe bridge's locating slot/bump pair, and the matching clearance
+# holes cutGlobalPositioningPins cuts into the panel for it.
+SLOT_INNER_DIA = 7.5
+SLOT_INNER_LEN = 12.5
+SLOT_OUTER_DIA = 7.5 + 1.5 * 2
+SLOT_OUTER_LEN = 15
+
+
+def lightpipe_bump_position(
+    inner_dia=SLOT_INNER_DIA, inner_len=SLOT_INNER_LEN,
+    outer_dia=SLOT_OUTER_DIA, outer_len=SLOT_OUTER_LEN,
+):
+    inner_offset = (inner_len - inner_dia) / 2
+    outer_offset = (outer_len - outer_dia) / 2
+    return (outer_offset / 2 + outer_len / 2 + inner_offset / 2 + inner_len / 2) / 2
+
+
+def lightpipe_bump_dia(inner_dia=SLOT_INNER_DIA, outer_dia=SLOT_OUTER_DIA):
+    return (outer_dia - inner_dia) / 2
+
 
 def lip_inner_wall(lip_pos=51.37 - 1, lip_tolerance=0.25):
     """Distance from center to the lip recess's inner wall, on each of the 4
@@ -13,10 +46,10 @@ def lip_inner_wall(lip_pos=51.37 - 1, lip_tolerance=0.25):
 
 
 def build_base_plate(
-    up_thickness=1,
-    down_thickness=1,
+    up_thickness=UP_THICKNESS,
+    down_thickness=DOWN_THICKNESS,
     corner_fillet=0.35,
-    pattern_spacing=26.67,
+    pattern_spacing=PATTERN_SPACING,
     plate_size=104.3,
     bolt_dia=1.6 + 0.2,
     bolt_spacing=100,
@@ -92,3 +125,74 @@ def build_base_plate(
         plate_size=plate_size,
         lip_inner_wall=lip_inner_wall(lip_pos, lip_tolerance),
     )
+
+
+# NOTE: wp must stay on the original top-face plane throughout - re-deriving
+# it via .faces(">Z") after a cut is unreliable once the top face is no longer
+# symmetric (face selection silently jumps to the wrong coplanar face).
+# Each cut tool is anchored at the real top surface (z=up_thickness), not z=0
+# (the internal step) - cq.Workplane("XY") alone sits at z=0, so extruding -10
+# from there misses the up_thickness layer entirely and leaves the hole
+# half-plugged.
+
+def cutPotmeter(wp, x, y, up_thickness, pot_dia, pin_dia=2.5, pin_dy=6):
+    tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(pot_dia / 2).extrude(-10)
+    solid = wp.findSolid().cut(tool.val())
+    wp = wp.newObject([solid])
+
+    # Blind hole for the potmeter's positioning pin, pin_dy below center.
+    # Anchored at z=0 (the internal step), not up_thickness - it only needs
+    # to reach down through down_thickness, same reference as the lip
+    # recess/magnet holes/window. Cut separately from the pot hole above,
+    # not fused into one tool - different Z anchors/extents fused together
+    # is what produced a corner-dependent sliver face in an earlier version.
+    pin_tool = cq.Workplane("XY").center(x, y - pin_dy).circle(pin_dia / 2).extrude(-10)
+    solid = wp.findSolid().cut(pin_tool.val())
+    return wp.newObject([solid])
+
+
+def cutLed(wp, x, y, up_thickness, led_dia, bump0_pos=BUMP0_POS, bump0_dia=BUMP0_DIA, bump_tolerance=BUMP_TOLERANCE):
+    tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).circle(led_dia / 2).extrude(-10)
+    solid = wp.findSolid().cut(tool.val())
+    wp = wp.newObject([solid])
+
+    # Bump-clearance holes flanking the LED, +-bump0_pos in X at the LED's own
+    # Y. Blind (anchored z=0, not up_thickness) and cut separately from the
+    # LED hole above - fusing features with different Z anchors into one tool
+    # is what produced a corner-dependent sliver face in an earlier version.
+    bump_tool = (
+        cq.Workplane("XY").center(x - bump0_pos, y).circle(bump0_dia / 2 + bump_tolerance).extrude(-20)
+        .union(cq.Workplane("XY").center(x + bump0_pos, y).circle(bump0_dia / 2 + bump_tolerance).extrude(-20))
+    )
+    solid = wp.findSolid().cut(bump_tool.val())
+    return wp.newObject([solid])
+
+
+def cutPotmeterAndLed(
+    wp, x, y, up_thickness, pot_dia, led_dia, led_offset,
+    pin_dia=2.5, pin_dy=6, bump0_pos=BUMP0_POS, bump0_dia=BUMP0_DIA, bump_tolerance=BUMP_TOLERANCE,
+):
+    wp = cutPotmeter(wp, x, y, up_thickness, pot_dia, pin_dia, pin_dy)
+    wp = cutLed(wp, x, y + led_offset, up_thickness, led_dia, bump0_pos, bump0_dia, bump_tolerance)
+    return wp
+
+
+def cutGlobalPositioningPins(r, grid_offsets, pattern_spacing, led_offset, bump_position, bump_dia, bump_tolerance=BUMP_TOLERANCE):
+    # Lightpipe-bridge positioning-pin clearance: not tied to the per-channel
+    # grid (x = +-pattern_spacing matches the bridge's own spacing, not any
+    # of the 4 channel columns), so this is a standalone, one-shot cut rather
+    # than a per-point function like cutPotmeter/cutLed. Built on independent
+    # cq.Workplane("XY") tools + one .cut(), not .faces(">Z") re-derived
+    # mid-chain, for the same reason cutPotmeter/cutLed are.
+    bump_row_y = led_offset - bump_position + 1.5 / 2
+    tool = None
+    for col_sign in (-1, 1):
+        for row_offset in grid_offsets:
+            circle = (
+                cq.Workplane("XY")
+                .center(col_sign * pattern_spacing, bump_row_y + row_offset * pattern_spacing)
+                .circle(bump_dia / 2 + bump_tolerance)
+                .extrude(-20)
+            )
+            tool = circle if tool is None else tool.union(circle)
+    return r.newObject([r.findSolid().cut(tool.val())])
