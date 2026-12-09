@@ -25,6 +25,10 @@ BUTTON_SPACING = 25.876
 FADER_WIDTH = 2.1
 FADER_HEIGHT = 38.1
 
+# EF44's per-channel long fader slot - same width, longer travel.
+LONG_FADER_WIDTH = 2.1
+LONG_FADER_HEIGHT = 68.1
+
 # Front panel clearance holes (cutLed) and the lightpipe's own physical bumps
 # must match exactly to fit together.
 BUMP0_POS = 5
