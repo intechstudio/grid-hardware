@@ -15,9 +15,13 @@ LED_DIA = 2.9
 LED_OFFSET = 8.5
 
 # BU16's per-channel button cutout.
-BUTTON_WIDTH = 10
-BUTTON_HEIGHT = 10
+BUTTON_WIDTH = 19
+BUTTON_HEIGHT = 19
 BUTTON_FILLET = 1
+
+# PBF4's per-channel fader slot.
+FADER_WIDTH = 2.1
+FADER_HEIGHT = 38.1
 
 # Front panel clearance holes (cutLed) and the lightpipe's own physical bumps
 # must match exactly to fit together.
@@ -219,6 +223,32 @@ def cutButton(wp, x, y, up_thickness, button_width=BUTTON_WIDTH, button_height=B
         .rect(button_width, button_height).extrude(-10)
         .edges("|Z").fillet(button_fillet)
     )
+    solid = wp.findSolid().cut(tool.val())
+    return wp.newObject([solid])
+
+
+def cutFader(wp, x, y, up_thickness, fader_width=FADER_WIDTH, fader_height=FADER_HEIGHT):
+    # Fully rounded slot (stadium shape), oriented along whichever
+    # dimension is longer: a rectangle shortened by one radius on each end
+    # along that axis, capped with two circles of that radius - not a
+    # rect+fillet, since a fillet radius equal to half the short dimension
+    # is degenerate (the straight edge it would round vanishes) and OCC
+    # refuses the operation outright.
+    radius = min(fader_width, fader_height) / 2
+    if fader_width >= fader_height:
+        body_width, body_height = fader_width - fader_height, fader_height
+        end_dx, end_dy = body_width / 2, 0
+    else:
+        body_width, body_height = fader_width, fader_height - fader_width
+        end_dx, end_dy = 0, body_height / 2
+    tool = cq.Workplane("XY").workplane(offset=up_thickness).center(x, y).rect(body_width, body_height).extrude(-10)
+    for end_sign in (-1, 1):
+        cap = (
+            cq.Workplane("XY").workplane(offset=up_thickness)
+            .center(x + end_sign * end_dx, y + end_sign * end_dy)
+            .circle(radius).extrude(-10)
+        )
+        tool = tool.union(cap)
     solid = wp.findSolid().cut(tool.val())
     return wp.newObject([solid])
 
