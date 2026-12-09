@@ -14,6 +14,11 @@ POT_DIA = 8
 LED_DIA = 2.9
 LED_OFFSET = 8.5
 
+# BU16's per-channel button cutout.
+BUTTON_WIDTH = 10
+BUTTON_HEIGHT = 10
+BUTTON_FILLET = 1
+
 # Front panel clearance holes (cutLed) and the lightpipe's own physical bumps
 # must match exactly to fit together.
 BUMP0_POS = 5
@@ -206,6 +211,16 @@ def cutPotmeterAndLed(
     wp = cutPotmeter(wp, x, y, up_thickness, pot_dia, pin_dia, pin_dy)
     wp = cutLed(wp, x, y + led_offset, up_thickness, led_dia, bump0_pos, bump0_dia, bump_tolerance)
     return wp
+
+
+def cutButton(wp, x, y, up_thickness, button_width=BUTTON_WIDTH, button_height=BUTTON_HEIGHT, button_fillet=BUTTON_FILLET):
+    tool = (
+        cq.Workplane("XY").workplane(offset=up_thickness).center(x, y)
+        .rect(button_width, button_height).extrude(-10)
+        .edges("|Z").fillet(button_fillet)
+    )
+    solid = wp.findSolid().cut(tool.val())
+    return wp.newObject([solid])
 
 
 def cutGlobalPositioningPins(r, row_offsets, pattern_spacing, bump_position, bump_dia, led_offset=LED_OFFSET, bump_tolerance=BUMP_TOLERANCE):
