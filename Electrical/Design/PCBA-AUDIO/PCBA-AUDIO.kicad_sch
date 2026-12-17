@@ -5,156 +5,6 @@
 	(uuid "e5217a0c-7f55-4c30-adda-7f8d95709d1b")
 	(paper "A3")
 	(lib_symbols
-		(symbol "Switch:SW_SPST"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 0 3.175 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SW_SPST"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Single Pole Single Throw (SPST) switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "switch lever"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SW_SPST_0_0"
-				(circle
-					(center -2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.524 0.254) (xy 1.524 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SW_SPST_1_1"
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "suku_basics:PJ-3583-B"
 			(pin_names
 				(hide yes)
@@ -476,296 +326,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "suku_basics:UI_Fader"
-			(pin_names
-				(offset 0.254)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "UI"
-				(at 0 16.764 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "UI_Fader"
-				(at 0 -16.764 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "suku_basics:UI_FADER_TT"
-				(at -3.81 4.064 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 16.764 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Rotary encoder, dual channel, incremental quadrate outputs, with switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "rotary switch encoder switch push button"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "RotaryEncoder*Switch*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "UI_Fader_0_1"
-				(rectangle
-					(start -5.08 15.24)
-					(end 5.08 -15.24)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 2.54) (xy -3.81 2.54) (xy -3.556 2.54) (xy -3.556 2.032)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 0) (xy -4.318 0) (xy -4.572 0.254) (xy -4.572 -0.254) (xy -4.318 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 -2.54) (xy -3.81 -2.54) (xy -3.556 -2.54) (xy -3.556 -2.032)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -4.064 2.032)
-					(end -3.048 -2.032)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.635 11.43)
-					(end 0.635 -11.43)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "UI_Fader_1_1"
-				(pin passive line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 0 0)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at -7.62 12.7 0)
-					(length 2.54)
-					(hide yes)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 7.62 12.7 180)
-					(length 2.54)
-					(hide yes)
-					(name "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at -7.62 -12.7 0)
-					(length 2.54)
-					(hide yes)
-					(name "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 7.62 -12.7 180)
-					(length 2.54)
-					(hide yes)
-					(name "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "Common Sheets:\n100 <ROOT>\n200 MCU\n300 USB_POWER\n400 GRID\n500 HWCFG"
 		(exclude_from_sim no)
@@ -781,20 +341,32 @@
 		(uuid "3ed7b52a-fa11-4e7f-ae41-1082078a3112")
 	)
 	(junction
-		(at 292.1 165.1)
+		(at 337.82 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "3df3eaa8-d538-485f-b57b-f3712d3ddf80")
+		(uuid "3fceb7de-7666-4929-a5b5-eb4920721a0d")
 	)
 	(junction
-		(at 289.56 167.64)
+		(at 340.36 165.1)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c9cf7f81-9007-40c8-b2dc-dbef8c64a9a3")
+		(uuid "a693b9c6-6618-451c-83b1-c144180df7f3")
 	)
 	(no_connect
 		(at 226.06 142.24)
 		(uuid "00073661-c282-4cdb-8634-0ad5efd8e20a")
+	)
+	(no_connect
+		(at 134.62 55.88)
+		(uuid "002e30ed-b3fb-4dd5-a81d-f48f79ed8b49")
+	)
+	(no_connect
+		(at 129.54 71.12)
+		(uuid "04ed4aaf-381c-4064-9203-499e681898af")
+	)
+	(no_connect
+		(at 134.62 81.28)
+		(uuid "0ae47ed5-5429-4a02-915e-c875f7cf7044")
 	)
 	(no_connect
 		(at 226.06 149.86)
@@ -805,16 +377,64 @@
 		(uuid "187242ae-a40f-49ab-989d-18f02657a86d")
 	)
 	(no_connect
+		(at 129.54 45.72)
+		(uuid "18cd2037-89d5-4c11-ac3c-2e11b74bd64d")
+	)
+	(no_connect
+		(at 134.62 76.2)
+		(uuid "1dc57aea-86c5-4902-9adc-4b36391d54e7")
+	)
+	(no_connect
 		(at 223.52 160.02)
 		(uuid "1de87d16-3f9d-4f09-bdea-588366cafe23")
+	)
+	(no_connect
+		(at 129.54 78.74)
+		(uuid "1f045805-e46b-4c67-98a5-c9c21d12efde")
+	)
+	(no_connect
+		(at 205.74 55.88)
+		(uuid "24ef6172-6edb-436e-aacf-b1015937d115")
+	)
+	(no_connect
+		(at 205.74 60.96)
+		(uuid "26951b99-19d8-4189-a8f2-779bfb48274f")
 	)
 	(no_connect
 		(at 223.52 172.72)
 		(uuid "2780a221-695f-454e-b214-132fee89fe2b")
 	)
 	(no_connect
+		(at 205.74 45.72)
+		(uuid "2b465555-b45b-4a1e-a595-d513e1a71b94")
+	)
+	(no_connect
+		(at 129.54 48.26)
+		(uuid "3d78eb51-11c0-4b8c-85a8-46481476c0cc")
+	)
+	(no_connect
+		(at 205.74 48.26)
+		(uuid "4200ea9a-3082-4b74-b774-0874e8870edd")
+	)
+	(no_connect
 		(at 223.52 157.48)
 		(uuid "468742b9-ee40-4375-ad60-0812b6528cf4")
+	)
+	(no_connect
+		(at 134.62 48.26)
+		(uuid "4f7c29d6-9f40-4e76-864d-0696167f0903")
+	)
+	(no_connect
+		(at 129.54 73.66)
+		(uuid "625462ae-4183-47ff-8884-6b20bdc64907")
+	)
+	(no_connect
+		(at 205.74 43.18)
+		(uuid "6b58fa63-fcf0-49b2-b80e-5d897d07ba3f")
+	)
+	(no_connect
+		(at 129.54 81.28)
+		(uuid "7447787d-1877-4ec8-a486-37515a2f6ae5")
 	)
 	(no_connect
 		(at 208.28 111.76)
@@ -829,20 +449,84 @@
 		(uuid "86dc8b73-6b86-40f9-8f31-375344d7612b")
 	)
 	(no_connect
+		(at 134.62 78.74)
+		(uuid "88049c7f-3cd0-4397-a6fd-7012c44d0812")
+	)
+	(no_connect
+		(at 129.54 53.34)
+		(uuid "93c3f2db-ce7f-4fe2-8ccb-7c575dec6896")
+	)
+	(no_connect
+		(at 205.74 50.8)
+		(uuid "94c87f83-45f9-4d6c-ac1c-d247fdf4fe90")
+	)
+	(no_connect
+		(at 134.62 73.66)
+		(uuid "982fd4d6-c239-4339-ae2a-67bdc4cea35e")
+	)
+	(no_connect
+		(at 134.62 50.8)
+		(uuid "a78879c8-a110-4f21-8d4a-f552022c6633")
+	)
+	(no_connect
 		(at 226.06 152.4)
 		(uuid "aa34dcfe-f611-42e9-9407-191937b3d493")
 	)
 	(no_connect
-		(at 284.48 172.72)
-		(uuid "c73a73c5-c4d5-4740-be68-c742a0ab899f")
+		(at 129.54 50.8)
+		(uuid "bdf5d908-41c1-491f-9803-c11084e6d1c6")
+	)
+	(no_connect
+		(at 134.62 71.12)
+		(uuid "c421a596-9360-4ed7-95a8-37dbc0ab20c9")
+	)
+	(no_connect
+		(at 330.2 172.72)
+		(uuid "c5656c0f-8f72-4246-b9ed-aa90ab9775f3")
 	)
 	(no_connect
 		(at 226.06 144.78)
 		(uuid "cc513f26-32b8-4f2e-b67f-afbebaa197e9")
 	)
+	(no_connect
+		(at 129.54 55.88)
+		(uuid "d6b26720-5740-47f3-85a4-902ad7f794c0")
+	)
+	(no_connect
+		(at 134.62 53.34)
+		(uuid "d9fcf0a5-417d-4a2f-856c-042095897e74")
+	)
+	(no_connect
+		(at 134.62 45.72)
+		(uuid "e83a47e2-8bd7-4b8c-8a3a-516e27aee34c")
+	)
+	(no_connect
+		(at 129.54 76.2)
+		(uuid "f28f6550-5d54-4293-98c3-d3806f97cdbe")
+	)
 	(wire
 		(pts
-			(xy 279.4 165.1) (xy 292.1 165.1)
+			(xy 340.36 165.1) (xy 342.9 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "044759ec-2d02-4efa-8251-4166b3fe2531")
+	)
+	(wire
+		(pts
+			(xy 373.38 165.1) (xy 381 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07c4270d-8e0d-4e05-98eb-1b8c99554f5a")
+	)
+	(wire
+		(pts
+			(xy 279.4 165.1) (xy 287.02 165.1)
 		)
 		(stroke
 			(width 0)
@@ -862,6 +546,36 @@
 	)
 	(wire
 		(pts
+			(xy 381 167.64) (xy 370.84 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "130f64e2-36c4-4662-8906-118111c6d9dc")
+	)
+	(wire
+		(pts
+			(xy 203.2 48.26) (xy 205.74 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13bfb505-121c-49de-a90b-9a033d50619c")
+	)
+	(wire
+		(pts
+			(xy 203.2 71.12) (xy 205.74 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bea5aa9-da67-4708-961f-64755b3bd375")
+	)
+	(wire
+		(pts
 			(xy 228.6 104.14) (xy 203.2 104.14)
 		)
 		(stroke
@@ -869,6 +583,26 @@
 			(type default)
 		)
 		(uuid "1e48966e-d29d-4521-8939-ec8ac570431d")
+	)
+	(wire
+		(pts
+			(xy 325.12 175.26) (xy 342.9 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20679373-898b-4cee-b0a6-370d28a94176")
+	)
+	(wire
+		(pts
+			(xy 203.2 73.66) (xy 205.74 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20c886eb-1452-449a-8979-e96577a5c17c")
 	)
 	(wire
 		(pts
@@ -892,13 +626,13 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 187.96) (xy 289.56 167.64)
+			(xy 325.12 167.64) (xy 337.82 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2bd6c382-da5f-4a57-8613-cce45494f014")
+		(uuid "2e3b30af-a235-4f9f-b3f0-09b823d1d4de")
 	)
 	(wire
 		(pts
@@ -912,6 +646,16 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 68.58) (xy 205.74 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31399ed5-a45b-407f-8103-1656d2de5970")
+	)
+	(wire
+		(pts
 			(xy 223.52 170.18) (xy 228.6 170.18)
 		)
 		(stroke
@@ -922,33 +666,63 @@
 	)
 	(wire
 		(pts
-			(xy 292.1 165.1) (xy 304.8 165.1)
+			(xy 203.2 60.96) (xy 205.74 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "40367187-4749-4fdb-82af-f859b89ce2d9")
+		(uuid "5760c46c-efe9-4567-8b90-eadfda06806f")
 	)
 	(wire
 		(pts
-			(xy 363.22 185.42) (xy 363.22 165.1)
+			(xy 325.12 172.72) (xy 330.2 172.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "41adfb8b-8804-4ebe-9a78-08487529f7bd")
+		(uuid "5a8fbed1-8e9f-483e-ac4c-42c4bec81882")
 	)
 	(wire
 		(pts
-			(xy 203.2 185.42) (xy 363.22 185.42)
+			(xy 337.82 167.64) (xy 342.9 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "53b00719-4c80-48c1-b4ac-c4ad48fdf821")
+		(uuid "5e09c107-3de3-48db-8d12-c94f44a957ba")
+	)
+	(wire
+		(pts
+			(xy 340.36 157.48) (xy 373.38 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "671295ac-85a3-416e-ad89-eccc73864bfa")
+	)
+	(wire
+		(pts
+			(xy 203.2 50.8) (xy 205.74 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e681e5a-4ec9-460e-a7ec-8f452c033f04")
+	)
+	(wire
+		(pts
+			(xy 370.84 154.94) (xy 337.82 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f5bfbb3-3f95-48ee-bc92-f92785e66979")
 	)
 	(wire
 		(pts
@@ -962,7 +736,7 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 175.26) (xy 304.8 175.26)
+			(xy 279.4 175.26) (xy 287.02 175.26)
 		)
 		(stroke
 			(width 0)
@@ -972,7 +746,27 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 165.1) (xy 363.22 165.1)
+			(xy 203.2 38.1) (xy 205.74 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87e665ad-b896-40ee-a3f4-5b341fddd315")
+	)
+	(wire
+		(pts
+			(xy 337.82 154.94) (xy 337.82 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d99edb8-7154-4815-a9a1-f001f0f1f3e2")
+	)
+	(wire
+		(pts
+			(xy 368.3 175.26) (xy 381 175.26)
 		)
 		(stroke
 			(width 0)
@@ -992,17 +786,37 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 167.64) (xy 304.8 167.64)
+			(xy 373.38 157.48) (xy 373.38 165.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a1432db0-51ee-4a8a-8e99-b13080efe421")
+		(uuid "9e23c27a-50cc-49b4-b92d-69ad4fb67279")
 	)
 	(wire
 		(pts
-			(xy 279.4 167.64) (xy 289.56 167.64)
+			(xy 203.2 45.72) (xy 205.74 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fe6472c-21e7-4ee5-8c6a-f806d78968e8")
+	)
+	(wire
+		(pts
+			(xy 203.2 43.18) (xy 205.74 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a067dbc8-ad43-4f40-a893-1f78f91550ed")
+	)
+	(wire
+		(pts
+			(xy 279.4 167.64) (xy 287.02 167.64)
 		)
 		(stroke
 			(width 0)
@@ -1022,16 +836,6 @@
 	)
 	(wire
 		(pts
-			(xy 292.1 190.5) (xy 292.1 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "abaf052c-a7d7-4adb-ba87-a1c763e62812")
-	)
-	(wire
-		(pts
 			(xy 223.52 165.1) (xy 228.6 165.1)
 		)
 		(stroke
@@ -1039,6 +843,26 @@
 			(type default)
 		)
 		(uuid "b0874454-5432-4c67-9a0e-02498471f718")
+	)
+	(wire
+		(pts
+			(xy 340.36 165.1) (xy 340.36 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2f5ea00-cfe4-4992-b221-695511905ee1")
+	)
+	(wire
+		(pts
+			(xy 325.12 165.1) (xy 340.36 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b58515da-c1ee-467c-ba0a-dabaa328505f")
 	)
 	(wire
 		(pts
@@ -1052,6 +876,26 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 55.88) (xy 205.74 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c910aea4-f79d-4c49-9e1d-14fcc000c708")
+	)
+	(wire
+		(pts
+			(xy 370.84 154.94) (xy 370.84 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3347e17-caac-448e-b1d2-194bb127ecdd")
+	)
+	(wire
+		(pts
 			(xy 226.06 152.4) (xy 228.6 152.4)
 		)
 		(stroke
@@ -1062,27 +906,17 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 190.5) (xy 292.1 190.5)
+			(xy 203.2 66.04) (xy 205.74 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d6a8be82-768b-4b06-a1c2-546093ec612d")
+		(uuid "dfab2ab8-b0e4-4deb-9918-03f9fbf05d58")
 	)
 	(wire
 		(pts
-			(xy 203.2 187.96) (xy 289.56 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8e4c0ff-a78a-43f8-b919-635b57253794")
-	)
-	(wire
-		(pts
-			(xy 279.4 172.72) (xy 284.48 172.72)
+			(xy 279.4 172.72) (xy 287.02 172.72)
 		)
 		(stroke
 			(width 0)
@@ -1091,281 +925,8 @@
 		(uuid "f67e9276-37d4-4dd4-b373-0cbc70a3488a")
 	)
 	(symbol
-		(lib_id "suku_basics:UI_Fader")
-		(at 68.58 48.26 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3425d309-1b81-45aa-a978-ee11ed08d0fc")
-		(property "Reference" "UI102"
-			(at 74.93 46.9899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "UI_Fader"
-			(at 74.93 49.5299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "suku_basics:UI_FADER_TT"
-			(at 64.77 44.196 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 31.496 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Rotary encoder, dual channel, incremental quadrate outputs, with switch"
-			(at 68.58 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "7"
-			(uuid "4dfacbdd-8352-4b20-8b7d-c2afc10a1990")
-		)
-		(pin "6"
-			(uuid "eea3e3a4-c79d-4a14-a6b3-0cac92fd3af8")
-		)
-		(pin "1"
-			(uuid "b6c82e58-a642-47df-acc4-b08429e0381e")
-		)
-		(pin "3"
-			(uuid "ef5e6221-c6c6-4f80-b392-ddf28b29bbfe")
-		)
-		(pin "2"
-			(uuid "5a899114-408e-4c79-a158-e7f05d2294e5")
-		)
-		(pin "4"
-			(uuid "ef9ba4ac-c7d7-4cb4-ab50-b76142a83afb")
-		)
-		(pin "5"
-			(uuid "3f0049ef-6287-43cc-90bc-267dcf86af5b")
-		)
-		(instances
-			(project "PCBA-AUDIO"
-				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
-					(reference "UI102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Switch:SW_SPST")
-		(at 63.5 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "546f28f7-abcf-4ae6-b93b-889a7037e4cd")
-		(property "Reference" "SW101"
-			(at 63.5 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C2905169"
-			(at 63.5 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "suku_basics:SW_SPST_CK_RS282G05A3"
-			(at 63.5 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single Pole Single Throw (SPST) switch"
-			(at 63.5 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1aa1e1fa-4222-4388-b535-ee19c54024e8")
-		)
-		(pin "2"
-			(uuid "dae97310-d335-492c-a39c-287bbc1e5f0d")
-		)
-		(instances
-			(project "PCBA-AUDIO"
-				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
-					(reference "SW101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "suku_basics:UI_Fader")
-		(at 43.18 50.8 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "58712652-ddec-4550-81e8-0d469737cfa1")
-		(property "Reference" "UI101"
-			(at 49.53 49.5299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "UI_Fader"
-			(at 49.53 52.0699 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "suku_basics:UI_FADER_TT"
-			(at 39.37 46.736 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 43.18 34.036 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Rotary encoder, dual channel, incremental quadrate outputs, with switch"
-			(at 43.18 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "7"
-			(uuid "5b3eacd4-0ae1-4bda-aae2-9165b2f6b70f")
-		)
-		(pin "6"
-			(uuid "61b977c6-9dd3-482a-a7e0-09f13f999aa4")
-		)
-		(pin "1"
-			(uuid "60a72a5b-5c9d-49ec-8ebd-1fec542d52e9")
-		)
-		(pin "3"
-			(uuid "6214dc4b-a0dc-489e-b55c-5e722a9f4c58")
-		)
-		(pin "2"
-			(uuid "8730053d-80eb-47a2-a6b1-8eeab34feb9e")
-		)
-		(pin "4"
-			(uuid "048137de-2481-49db-a5f9-8ec66e30499a")
-		)
-		(pin "5"
-			(uuid "25bfec2c-ce8d-4405-8348-bf53f89d36df")
-		)
-		(instances
-			(project "PCBA-AUDIO"
-				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
-					(reference "UI101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "suku_basics:PJ-3583-B")
-		(at 142.24 50.8 0)
+		(at 139.7 50.8 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -1376,7 +937,7 @@
 		(dnp no)
 		(uuid "73c24732-2a3b-43bc-b34d-bb8eb1ff216d")
 		(property "Reference" "CN107"
-			(at 151.13 50.9249 0)
+			(at 148.59 50.9249 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1387,7 +948,7 @@
 			)
 		)
 		(property "Value" "PJ-3583-B"
-			(at 151.13 53.4649 0)
+			(at 148.59 53.4649 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1398,7 +959,7 @@
 			)
 		)
 		(property "Footprint" "suku_basics:AUDIO-TH_PJ-3583-B"
-			(at 142.24 64.77 0)
+			(at 139.7 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1409,7 +970,7 @@
 			)
 		)
 		(property "Datasheet" "https://lcsc.com/product-detail/Audio-Video-Connectors_XKB-Enterprise-PJ-3583-B_C397337.html"
-			(at 142.24 67.31 0)
+			(at 139.7 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1420,7 +981,7 @@
 			)
 		)
 		(property "Description" "CV_OUT1"
-			(at 154.94 55.88 0)
+			(at 152.4 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1430,7 +991,7 @@
 			)
 		)
 		(property "Manufacturer" "XKB Connection(中国星坤)"
-			(at 142.24 69.85 0)
+			(at 139.7 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1441,7 +1002,7 @@
 			)
 		)
 		(property "MPN" "PJ-3583-B"
-			(at 142.24 72.39 0)
+			(at 139.7 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1452,7 +1013,7 @@
 			)
 		)
 		(property "LCSC Part" "C397337"
-			(at 142.24 74.93 0)
+			(at 139.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1732,245 +1293,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_SPST")
-		(at 99.06 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "acc1717c-93eb-4d51-8de1-ff95e0e80ff3")
-		(property "Reference" "SW103"
-			(at 99.06 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C2905169"
-			(at 99.06 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "suku_basics:SW_SPST_CK_RS282G05A3"
-			(at 99.06 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single Pole Single Throw (SPST) switch"
-			(at 99.06 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3f71ef27-7766-49c0-9a43-f361f372f9bf")
-		)
-		(pin "2"
-			(uuid "f9a192d4-0196-4340-b476-8c2097638f4e")
-		)
-		(instances
-			(project "PCBA-AUDIO"
-				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
-					(reference "SW103")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Switch:SW_SPST")
-		(at 81.28 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b224e028-1b4a-4609-bf21-60fa37abab1a")
-		(property "Reference" "SW102"
-			(at 81.28 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C2905169"
-			(at 81.28 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "suku_basics:SW_SPST_CK_RS282G05A3"
-			(at 81.28 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single Pole Single Throw (SPST) switch"
-			(at 81.28 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b20da285-e870-41a0-aa9d-8f4f404daecf")
-		)
-		(pin "2"
-			(uuid "eafeb6de-632a-4868-a44e-aff84c536ed2")
-		)
-		(instances
-			(project "PCBA-AUDIO"
-				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
-					(reference "SW102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Switch:SW_SPST")
-		(at 116.84 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d20e78fa-7e7a-41f8-a3ff-034faf9a18e1")
-		(property "Reference" "SW104"
-			(at 116.84 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C2905169"
-			(at 116.84 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "suku_basics:SW_SPST_CK_RS282G05A3"
-			(at 116.84 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 116.84 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single Pole Single Throw (SPST) switch"
-			(at 116.84 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8b9f309d-a498-47d9-a317-4d646ee2c68b")
-		)
-		(pin "2"
-			(uuid "e793b0d1-4ce7-4304-8e0d-c51be260f797")
-		)
-		(instances
-			(project "PCBA-AUDIO"
-				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
-					(reference "SW104")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "suku_basics:PJ-3583-B")
-		(at 121.92 78.74 0)
+		(at 124.46 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1980,7 +1304,7 @@
 		(dnp no)
 		(uuid "d404c28b-5e2c-40da-95b2-ab8fbe0e4949")
 		(property "Reference" "CN106"
-			(at 113.03 78.8649 0)
+			(at 115.57 76.3249 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1991,7 +1315,7 @@
 			)
 		)
 		(property "Value" "PJ-3583-B"
-			(at 113.03 81.4049 0)
+			(at 115.57 78.8649 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2002,7 +1326,7 @@
 			)
 		)
 		(property "Footprint" "suku_basics:AUDIO-TH_PJ-3583-B"
-			(at 121.92 92.71 0)
+			(at 124.46 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2013,7 +1337,7 @@
 			)
 		)
 		(property "Datasheet" "https://lcsc.com/product-detail/Audio-Video-Connectors_XKB-Enterprise-PJ-3583-B_C397337.html"
-			(at 121.92 95.25 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2024,7 +1348,7 @@
 			)
 		)
 		(property "Description" "CV_IN2"
-			(at 109.22 83.82 0)
+			(at 111.76 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2034,7 +1358,7 @@
 			)
 		)
 		(property "Manufacturer" "XKB Connection(中国星坤)"
-			(at 121.92 97.79 0)
+			(at 124.46 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2045,7 +1369,7 @@
 			)
 		)
 		(property "MPN" "PJ-3583-B"
-			(at 121.92 100.33 0)
+			(at 124.46 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2056,7 +1380,7 @@
 			)
 		)
 		(property "LCSC Part" "C397337"
-			(at 121.92 102.87 0)
+			(at 124.46 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2353,8 +1677,8 @@
 		)
 	)
 	(sheet
-		(at 304.8 162.56)
-		(size 50.8 15.24)
+		(at 342.9 162.56)
+		(size 25.4 15.24)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -2369,7 +1693,7 @@
 		)
 		(uuid "00000000-0000-0000-0000-00005dc2dc06")
 		(property "Sheetname" "HWCFG"
-			(at 304.8 161.8484 0)
+			(at 342.9 161.8484 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2380,7 +1704,7 @@
 			)
 		)
 		(property "Sheetfile" "HWCFG.kicad_sch"
-			(at 304.8 178.3846 0)
+			(at 342.9 178.3846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2391,7 +1715,7 @@
 			)
 		)
 		(pin "HWCFG_CLOCK" input
-			(at 304.8 167.64 180)
+			(at 342.9 167.64 180)
 			(uuid "ccc4cc25-ac17-45ef-825c-e079951ffb21")
 			(effects
 				(font
@@ -2401,7 +1725,7 @@
 			)
 		)
 		(pin "HWCFG_SHIFT" input
-			(at 304.8 165.1 180)
+			(at 342.9 165.1 180)
 			(uuid "626679e8-6101-4722-ac57-5b8d9dab4c8b")
 			(effects
 				(font
@@ -2411,7 +1735,7 @@
 			)
 		)
 		(pin "DATA_IN" input
-			(at 355.6 165.1 0)
+			(at 368.3 175.26 0)
 			(uuid "8550838a-22ca-4710-913d-2f1e9c87480e")
 			(effects
 				(font
@@ -2421,7 +1745,7 @@
 			)
 		)
 		(pin "HWCFG_DATA" output
-			(at 304.8 175.26 180)
+			(at 342.9 175.26 180)
 			(uuid "9238f20e-7a04-4aaf-9efe-8ec41ecd4797")
 			(effects
 				(font
@@ -2434,6 +1758,132 @@
 			(project "PCBA-AUDIO"
 				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
 					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 287.02 162.56)
+		(size 38.1 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0aebc7ac-b0d3-4c3b-9965-7f17a1c50ef9")
+		(property "Sheetname" "SPI_INTERFACE"
+			(at 287.02 161.8484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "SPI_INTERFACE.kicad_sch"
+			(at 287.02 178.3846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "DATA_IN_H" output
+			(at 287.02 175.26 180)
+			(uuid "c4c4c136-8e88-4a85-a2f3-37c337630bef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DATA_IN_P" input
+			(at 325.12 175.26 0)
+			(uuid "64da9b8e-4888-45b5-9a9e-ebab7a23a6c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_OUT_H" input
+			(at 287.02 172.72 180)
+			(uuid "94139bd4-5683-4c4e-b952-00887c7bd711")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DATA_OUT_P" output
+			(at 325.12 172.72 0)
+			(uuid "7de9ad9c-3650-433c-bdab-1d66f778af3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "HWCFG_CLOCK_H" input
+			(at 287.02 167.64 180)
+			(uuid "1ff1c49b-4888-4f35-9806-2f3d0d349832")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "HWCFG_CLOCK_P" output
+			(at 325.12 167.64 0)
+			(uuid "01373b33-fc71-456d-a418-756dd1f9018d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "HWCFG_SHIFT_H" input
+			(at 287.02 165.1 180)
+			(uuid "f52a3815-1ec5-4474-b834-ff4338bb854a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "HWCFG_SHIFT_P" output
+			(at 325.12 165.1 0)
+			(uuid "02187513-1499-433d-a53d-c046ea91725b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "PCBA-AUDIO"
+				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
+					(page "19")
 				)
 			)
 		)
@@ -2480,6 +1930,162 @@
 			(project "PCBA-AUDIO"
 				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
 					(page "17")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 177.8 35.56)
+		(size 25.4 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2eeb24a6-a931-4784-b819-b4f0fdf1146e")
+		(property "Sheetname" "UI_DISPLAY"
+			(at 177.8 34.8484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "UI_DISPLAY_2.kicad_sch"
+			(at 177.8 76.7846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "~{RESET}" input
+			(at 203.2 55.88 0)
+			(uuid "7950cd5d-22a1-496a-9784-ec11adcb4614")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BACKLIGHT" passive
+			(at 203.2 38.1 0)
+			(uuid "6bf8f4d2-a6f2-4587-a712-cd7ef763da27")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{CS0}" input
+			(at 203.2 43.18 0)
+			(uuid "523c68bd-0868-4f32-b582-cbae9e6d43a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "D{slash}~{C}" input
+			(at 203.2 45.72 0)
+			(uuid "2435baa6-a928-47de-b11c-229776afa62b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SDIO" input
+			(at 203.2 48.26 0)
+			(uuid "14c083b7-978c-4cd2-9fea-3158f33b119d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SCLK" input
+			(at 203.2 50.8 0)
+			(uuid "fb7cc20c-0885-4e34-a6de-efc54ce7bc2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TE" output
+			(at 203.2 60.96 0)
+			(uuid "1524bf38-327a-4021-b024-46ccb747aff6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SW0" output
+			(at 203.2 66.04 0)
+			(uuid "7a7ab2a3-1c5f-40be-8c75-a6edc46c04ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SW1" output
+			(at 203.2 68.58 0)
+			(uuid "23868ba9-313f-4595-b173-ef1e80dfa544")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SW2" output
+			(at 203.2 71.12 0)
+			(uuid "14b534a7-bd8a-4e6f-ab76-fe21357955e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SW3" output
+			(at 203.2 73.66 0)
+			(uuid "a73ec96d-9983-4634-bca5-4540b9ef1c1c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "PCBA-AUDIO"
+				(path "/e5217a0c-7f55-4c30-adda-7f8d95709d1b"
+					(page "18")
 				)
 			)
 		)
@@ -2592,8 +2198,8 @@
 		)
 	)
 	(sheet
-		(at 177.8 154.94)
-		(size 25.4 38.1)
+		(at 381 162.56)
+		(size 25.4 15.24)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -2608,7 +2214,7 @@
 		)
 		(uuid "cb24bf7e-66aa-46a2-a233-e193d94c518c")
 		(property "Sheetname" "UI_ENC"
-			(at 177.8 154.2284 0)
+			(at 381 161.8484 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2619,7 +2225,7 @@
 			)
 		)
 		(property "Sheetfile" "UI_ENC.kicad_sch"
-			(at 177.8 193.6246 0)
+			(at 381 178.3846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2630,33 +2236,33 @@
 			)
 		)
 		(pin "ENCODER_MISO" output
-			(at 203.2 185.42 0)
+			(at 381 175.26 180)
 			(uuid "f35170c0-2e53-471b-b9b6-d03f03026797")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(pin "ENCODER_SCK" input
-			(at 203.2 187.96 0)
+			(at 381 167.64 180)
 			(uuid "a4949339-09be-4647-96f8-be2ac76f6371")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(pin "ENCODER_CS" input
-			(at 203.2 190.5 0)
+			(at 381 165.1 180)
 			(uuid "34d519ec-d7aa-4abc-aed1-dfed505e92d6")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(instances
